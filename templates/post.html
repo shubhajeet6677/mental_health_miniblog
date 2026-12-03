@@ -1,0 +1,66 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="post-thread">
+    <div class="card main-post">
+        <div class="post-header">
+            <span class="post-author">@{{ post.username }}</span>
+            <span>{{ post.created_at.strftime('%Y-%m-%d %H:%M') if post.created_at else '' }}</span>
+        </div>
+
+        <div class="post-content">
+            {{ post.content }}
+        </div>
+
+        {% if post.tags %}
+        <div class="post-tags" style="margin-bottom: 1rem;">
+            {% for tag in post.tags %}
+            <span class="tag-badge">#{{ tag }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="reactions">
+            <a href="{{ url_for('main.react', post_id=post.post_id, reaction='like') }}" class="reaction-btn">
+                👍 {{ post.likes or 0 }}
+            </a>
+            <a href="{{ url_for('main.react', post_id=post.post_id, reaction='dislike') }}" class="reaction-btn">
+                👎 {{ post.dislikes or 0 }}
+            </a>
+        </div>
+    </div>
+
+    <div class="comments-section">
+        <h4>Comments</h4>
+
+        {% if session.get('user_id') %}
+        <form action="{{ url_for('main.add_comment', post_id=post.post_id) }}" method="post" class="comment-form">
+            <textarea name="content" rows="2" placeholder="Add a comment..." required></textarea>
+            <div style="text-align: right; margin-top: 0.5rem;">
+                <button type="submit" class="btn btn-sm">Comment</button>
+            </div>
+        </form>
+        {% else %}
+        <p><a href="{{ url_for('main.login') }}">Login</a> to create a comment.</p>
+        {% endif %}
+
+        <div class="comments-list">
+            {% for comment in comments %}
+            <div class="comment-card">
+                <div class="comment-header">
+                    <span class="comment-author">@{{ comment.username }}</span>
+                    <span class="comment-date">{{ comment.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                </div>
+                <div class="comment-content">
+                    {{ comment.content }}
+                </div>
+            </div>
+            {% else %}
+            <p class="empty-comments">No comments yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

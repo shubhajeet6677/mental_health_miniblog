@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Reported Posts</h2>
+
+{% if reports %}
+<div class="posts-grid">
+    {% for report in reports %}
+    <div class="card" style="border-color: #f87171;">
+        <div class="report-header" style="border-bottom: 1px solid #334155; padding-bottom: 1rem; margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+                <div>
+                    <span style="color: #f87171; font-weight: bold;">⚠️ Reported</span>
+                    <br>
+                    <small style="color: #94a3b8;">by @{{ report.reporter }} on {{
+                        report.report_date.strftime('%Y-%m-%d') }}</small>
+                </div>
+                <div style="text-align: right;">
+                    <form action="{{ url_for('main.dismiss_report', report_id=report.report_id) }}" method="POST"
+                        style="display: inline;">
+                        <button type="submit" class="btn-sm" style="margin-right: 0.5rem;">Dismiss</button>
+                    </form>
+                    <form action="{{ url_for('main.delete_post', post_id=report.post_id) }}" method="POST"
+                        onsubmit="return confirm('Delete this post and all associated data?');"
+                        style="display: inline;">
+                        <button type="submit" class="btn-sm"
+                            style="background-color: #ef4444; color: white; border: none;">Delete Post</button>
+                    </form>
+                </div>
+            </div>
+            <div
+                style="margin-top: 0.5rem; color: #f87171; background: rgba(248, 113, 113, 0.1); padding: 0.5rem; border-radius: 6px;">
+                Reason: {{ report.reason }}
+            </div>
+        </div>
+
+        <div class="post-preview">
+            <div class="post-header">
+                <span class="post-author">Posted by: @{{ report.posted_by }}</span>
+                <span>{{ report.post_date.strftime('%Y-%m-%d') }}</span>
+            </div>
+            <div class="post-content" style="color: #e2e8f0;">
+                {{ report.content }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No reported posts. The community is safe! 🛡️</p>
+</div>
+{% endif %}
+
+{% endblock %}

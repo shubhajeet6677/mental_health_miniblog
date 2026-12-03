@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="create-post-section">
+    <h3>Share your thoughts</h3>
+    <form action="{{ url_for('main.create_post') }}" method="post">
+        <textarea name="content" rows="4" placeholder="How are you feeling today?" required></textarea>
+
+        <div class="tags-container" style="margin: 1rem 0;">
+            <label style="display:block; margin-bottom: 0.5rem; color: #94a3b8;">Add Tags:</label>
+            <div class="tags-group">
+                {% for tag in tags %}
+                <label class="tag-checkbox-label">
+                    <input type="checkbox" name="tags" value="{{ tag.tag_id }}">
+                    <span class="tag-pill">{{ tag.name }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="actions"
+            style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+            <label class="tag-checkbox-label"
+                style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-bottom: 0;">
+                <input type="checkbox" name="is_anonymous" value="1" style="display: block; width: auto;">
+                <span class="tag-pill" style="border-radius: 6px;">Post Anonymously</span>
+            </label>
+            <div>
+                <a href="{{ url_for('main.index') }}" class="btn btn-text">Cancel</a>
+                <button type="submit" class="btn btn-primary">Post</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
